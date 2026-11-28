@@ -106,8 +106,6 @@ Run the frontend using a local development server.
 ## 📁 Project Structure
 
 ```text
-## 📁 Project Structure
-
 CrumbleAndBake/
 │
 ├── assets/
