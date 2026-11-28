@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = "https://crumbleandbake-api.onrender.com/api";
 const TOKEN_KEY = "crumbleAdminToken";
 
 const loginScreen = document.getElementById("admin-login");
@@ -58,7 +58,7 @@ const ordersContainer = document.getElementById("orders-container");
 
 async function loadOrders() {
     try {
-        const response = await adminFetch("http://localhost:3000/api/orders");
+        const response = await adminFetch("https://crumbleandbake-api.onrender.com/api/orders");
 
         if (!response.ok) {
             throw new Error("Failed to fetch orders");
@@ -188,7 +188,7 @@ const productsContainer = document.getElementById("products-container");
 
 async function loadAdminProducts() {
     try {
-        const response = await fetch("http://localhost:3000/api/products");
+        const response = await fetch("https://crumbleandbake-api.onrender.com/api/products");
 
         if (!response.ok) {
             throw new Error("Failed to fetch products");
@@ -260,10 +260,10 @@ async function deleteProduct(productId) {
 
     try {
         const response = await adminFetch(
-            `http://localhost:3000/api/products/${productId}`,
-            {
-                method: "DELETE"
-            }
+        `https://crumbleandbake-api.onrender.com/api/products/${productId}`,
+        {
+            method: "DELETE"
+        }
         );
 
         if (!response.ok) {
@@ -322,14 +322,14 @@ async function editProduct(productId) {
     try {
 
         const response = await adminFetch(
-            `http://localhost:3000/api/products/${productId}`,
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(updatedProduct)
-            }
+        `https://crumbleandbake-api.onrender.com/api/products/${productId}`,
+        {
+            method: "PUT",
+            headers: {
+            "Content-Type": "application/json"
+            },
+            body: JSON.stringify(updatedProduct)
+        }
         );
 
         if (!response.ok) {
@@ -377,7 +377,7 @@ if (addProductButton) {
         try {
 
             const response = await adminFetch(
-                "http://localhost:3000/api/products",
+                "https://crumbleandbake-api.onrender.com/api/products",
                 {
                     method: "POST",
                     headers: {
@@ -414,7 +414,7 @@ const messagesContainer = document.getElementById("messages-container");
 
 async function loadMessages() {
     try {
-        const response = await adminFetch("http://localhost:3000/api/messages");
+        const response = await adminFetch("https://crumbleandbake-api.onrender.com/api/messages");
 
         if (!response.ok) {
             throw new Error("Failed to fetch messages");
@@ -487,7 +487,7 @@ async function updateOrderStatus(orderId, status) {
     try {
 
         const response = await adminFetch(
-            `http://localhost:3000/api/orders/${orderId}/status`,
+            `https://crumbleandbake-api.onrender.com/api/orders/${orderId}/status`,
             {
                 method: "PUT",
                 headers: {
@@ -525,7 +525,7 @@ async function deleteMessage(messageId) {
 
     try {
         const response = await adminFetch(
-            `http://localhost:3000/api/messages/${messageId}`,
+           `https://crumbleandbake-api.onrender.com/api/messages/${messageId}`,
             {
                 method: "DELETE"
             }
