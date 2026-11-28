@@ -177,8 +177,7 @@ if (checkoutButton) {
 
 async function loadProducts() {
     try {
-        const response = await fetch("http://localhost:3000/api/products");
-
+        const response = await fetch("https://crumbleandbake-api.onrender.com/api/products");
         if (!response.ok) {
             throw new Error("Failed to load products");
         }
@@ -383,7 +382,7 @@ if (placeOrderButton && orderSuccess) {
         };
 
         try {
-            const response = await fetch("http://localhost:3000/api/orders", {
+            const response = await fetch("https://crumbleandbake-api.onrender.com/api/orders", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -441,7 +440,7 @@ if (contactForm) {
         }
 
         try {
-            const response = await fetch("http://localhost:3000/api/messages", {
+            const response = await fetch("https://crumbleandbake-api.onrender.com/api/messages", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
